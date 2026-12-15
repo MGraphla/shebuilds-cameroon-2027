@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SheBuilds Cameroon 2027 · A girls in STEM hackathon in Bamenda</title>
+<meta name="description" content="One weekend in Bamenda for 100 young women and young people with disabilities to learn, build and pitch their first tech project. 23 to 25 April 2027. No tech experience needed. At no cost to participants.">
+<meta name="theme-color" content="#0f0f0d">
+<meta property="og:title" content="SheBuilds Cameroon 2027">
+<meta property="og:description" content="A girls in STEM hackathon by Let's Talk Tech. Bamenda, 23 to 25 April 2027.">
+<meta property="og:image" content="assets/img/photos/coding-together.webp">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0f0d'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23ffc21a'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="SheBuilds 2027, back to top"><span>SheBuilds</span><sup class="mono">’27</sup></a>
+  <ul class="links">
+    <li><a href="#days">How it works</a></li>
+    <li><a href="#tracks">Tracks</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#partners">Partners</a></li>
+  </ul>
+  <div class="nav-r">
+    <span class="mono clock" aria-label="Time in Bamenda"><span class="dot"></span>Bamenda <span id="clock">--:--</span></span>
+    <a class="btn btn-gold" data-apply href="#dates"><span class="roll"><span data-t="Get reminded">Get reminded</span></span></a>
+    <button class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</nav>
+<div class="menu" id="menu" hidden>
+  <ol>
+    <li><a href="#days"><span class="mono">01</span>How it works</a></li>
+    <li><a href="#tracks"><span class="mono">02</span>Tracks</a></li>
+    <li><a href="#programme"><span class="mono">03</span>Programme</a></li>
+    <li><a href="#who"><span class="mono">04</span>Who can apply</a></li>
+    <li><a href="#faq"><span class="mono">05</span>FAQ</a></li>
+    <li><a href="#partners"><span class="mono">06</span>Partners</a></li>
+  </ol>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top" data-theme="dark">
+  <div class="hero-intro">
+    <p class="mono label" data-scramble>(A girls in STEM hackathon by Let’s Talk Tech)</p>
+    <p class="hero-lead">One weekend in Bamenda for 100 young women and young people with disabilities to learn, build and pitch their first tech project. No experience needed.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" data-apply href="#dates"><span class="roll"><span data-t="Remind me on 11 Feb">Remind me on 11 Feb</span></span></a>
+      <a class="btn btn-line" href="#partners"><span class="roll"><span data-t="Partner with us">Partner with us</span></span></a>
+    </div>
+  </div>
+
+  <dl class="hero-meta mono">
+    <div><dt>Dates</dt><dd>23–25.04.2027</dd></div>
+    <div><dt>Place</dt><dd>Bamenda, CM</dd></div>
+    <div><dt>Seats</dt><dd>100 builders</dd></div>
+    <div><dt>Ages</dt><dd>20 to 24</dd></div>
+    <div><dt>Cost</dt><dd>None to participants</dd></div>
+    <div class="live"><dt id="cdLabel">Applications open in</dt><dd id="cdShort">—</dd></div>
+  </dl>
+
+  <div class="sabi" id="sabi">
+    <img class="sabi-still" src="assets/img/sabi.webp" alt="" width="700" height="800" decoding="async">
+    <canvas id="sabiCanvas" aria-hidden="true"></canvas>
+    <button class="sabi-hit" id="sabiHit" type="button" aria-describedby="sabiSays">Say hi to Sabi, the SheBuilds robot</button>
+  </div>
+  <p class="sabi-says mono" id="sabiSays" role="status" aria-live="polite"><span class="hint">(Tap Sabi to say hi)</span></p>
+
+  <h1 class="wordmark" id="wordmark" aria-label="SheBuilds 2027">
+    <span class="wm-line"><span>She</span><span>Builds</span></span>
+  </h1>
+</header>
+
+<main id="main">
+
+<!-- ============ 01 WHAT ============ -->
+<section class="sec what" data-theme="light" aria-labelledby="whatH">
+  <div class="wrap grid">
+    <p class="idx mono">(01)</p>
+    <h2 class="statement" id="whatH" data-split>SheBuilds is a weekend hackathon for young women who have never built tech before. You arrive with a problem you care about. You leave with a working prototype, a team and a pitch.</h2>
+  </div>
+  <div class="wrap">
+    <ul class="stats">
+      <li data-reveal><span class="num" data-count="100">100</span><span class="mono">Young builders</span></li>
+      <li data-reveal><span class="num" data-count="3">3</span><span class="mono">Days in Bamenda</span></li>
+      <li data-reveal><span class="num" data-count="5">5</span><span class="mono">Challenge tracks</span></li>
+      <li data-reveal><span class="num">0</span><span class="mono">Tech experience needed</span></li>
+    </ul>
+    <p class="mono foot-note" data-reveal>Our goal: 20+ working prototypes by Sunday afternoon.</p>
+  </div>
+</section>
+
+<!-- ============ 02 THREE DAYS ============ -->
+<section class="sec days" id="days" data-theme="dark" aria-labelledby="daysH">
+  <div class="wrap grid sec-head">
+    <p class="idx mono">(02) How it works</p>
+    <h2 class="h2" id="daysH" data-split>From your first idea to a working prototype on stage.</h2>
+  </div>
+
+  <article class="day" data-stretch>
+    <div class="wrap grid day-meta">
+      <p class="mono day-when">Saturday, by day</p>
+      <figure class="ph day-ph" data-reveal="clip"><img src="assets/img/photos/classroom-hands.webp" alt="A Let’s Talk Tech class in Bamenda, hands raised to answer" loading="lazy" decoding="async"></figure>
+      <p class="day-text" data-reveal>Spot real problems, test ideas with real people and turn them into a business.</p>
+    </div>
+    <h3 class="giant"><span class="mono n">01</span>Learn</h3>
+  </article>
+
+  <article class="day" data-stretch>
+    <div class="wrap grid day-meta">
+      <p class="mono day-when">Saturday night and Sunday</p>
+      <figure class="ph day-ph" data-reveal="clip"><img src="assets/img/photos/typing.webp" alt="A trainee in an embroidered top typing on her laptop" loading="lazy" decoding="async"></figure>
+      <p class="day-text" data-reveal>Team up and build a working prototype with mentors and AI tools.</p>
+    </div>
+    <h3 class="giant"><span class="mono n">02</span>Build</h3>
+  </article>
+
+  <article class="day" data-stretch>
+    <div class="wrap grid day-meta">
+      <p class="mono day-when">Sunday afternoon</p>
+      <figure class="ph day-ph" data-reveal="clip"><img src="assets/img/photos/presenting.webp" alt="A young woman presenting her idea to the room" loading="lazy" decoding="async"></figure>
+      <p class="day-text" data-reveal>Three minutes on stage in front of the judges. Then prizes and certificates.</p>
+    </div>
+    <h3 class="giant"><span class="mono n">03</span>Pitch</h3>
+  </article>
+</section>
+
+<!-- ============ 03 WHY ============ -->
+<section class="sec why" data-theme="light" aria-labelledby="whyH">
+  <div class="wrap grid">
+    <p class="idx mono">(03) Why</p>
+    <h2 class="statement" id="whyH" data-split>Only about 1 in 6 university STEM students in Cameroon is a woman.</h2>
+    <div class="six" data-reveal aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="why-text">
+      <p data-reveal>Girls want these skills. What they lack is access, role models and a first experience of building technology themselves. That’s what this weekend is for.</p>
+      <p class="mono src" data-reveal>16.8% in 2021 to 2022 · National Institute of Statistics, Cameroon, 2023</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 TRACKS ============ -->
+<section class="sec tracks" id="tracks" data-theme="light" aria-labelledby="tracksH">
+  <div class="wrap grid sec-head">
+    <p class="idx mono">(04) Tracks</p>
+    <h2 class="h2" id="tracksH" data-split>Pick your challenge.</h2>
+    <p class="sec-lead" data-reveal>Five tracks. Every one builds something that helps girls and young people learn, stay safe, earn or belong.</p>
+  </div>
+  <div class="wrap">
+    <ol class="track-grid" id="trackGrid"></ol>
+  </div>
+</section>
+
+<!-- ============ 05 BUILDERS ============ -->
+<section class="sec builders" data-theme="dark" aria-labelledby="buildersH">
+  <div class="wrap grid sec-head">
+    <p class="idx mono">(05) The people</p>
+    <h2 class="h2" id="buildersH" data-split>Real builders. Real Bamenda.</h2>
+    <p class="sec-lead" data-reveal>These are Let’s Talk Tech trainees from past cohorts. In April, 100 more young people get their turn.</p>
+  </div>
+  <div class="slider" id="slider" tabindex="0" aria-roledescription="carousel" aria-label="Photos from Let’s Talk Tech trainings. Drag, or use the arrow keys.">
+    <ul class="slides" id="slides"></ul>
+  </div>
+  <div class="wrap slider-bar">
+    <p class="mono"><span id="slideNow">01</span> / <span id="slideAll">11</span></p>
+    <div class="progress" aria-hidden="true"><i id="slideProg"></i></div>
+    <div class="arrows">
+      <button class="arrow" id="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow" id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <p class="wrap mono foot-note">Photos: Let’s Talk Tech trainings in Bamenda, 2025 to 2026.</p>
+</section>
+
+<!-- ============ 06 PROGRAMME ============ -->
+<section class="sec programme" id="programme" data-theme="light" aria-labelledby="progH">
+  <div class="wrap grid sec-head">
+    <p class="idx mono">(06) Programme</p>
+    <h2 class="h2" id="progH" data-split>The weekend.</h2>
+    <p class="sec-lead" data-reveal>Everyone stays at a partner hotel in Bamenda, so nobody travels at night.</p>
+  </div>
+  <div class="wrap prog-cols" id="prog"></div>
+  <p class="wrap mono foot-note">Bamenda time. Times may be adjusted. Hotel to be confirmed.</p>
+</section>
+
+<!-- ============ 07 WHO ============ -->
+<section class="sec who" id="who" data-theme="dark" aria-labelledby="whoH">
+  <div class="wrap grid">
+    <p class="idx mono">(07) Who can apply</p>
+    <h2 class="statement" id="whoH" data-split>Young women aged 20 to 24 living in Cameroon, and young people with disabilities aged 20 to 24, of any gender.</h2>
+    <ul class="tags mono" data-reveal>
+      <li>At university</li><li>In training</li><li>Working</li><li>Not in education</li><li>Total beginners</li><li>Solo or teams of up to 4</li>
+    </ul>
+  </div>
+  <div class="wrap grid safe">
+    <h3 class="h3" data-reveal>Safe and welcoming for everyone</h3>
+    <ol class="feat" id="feat"></ol>
+  </div>
+</section>
+
+<!-- ============ 08 DATES ============ -->
+<section class="sec dates" id="dates" data-theme="light" aria-labelledby="datesH">
+  <div class="wrap grid sec-head">
+    <p class="idx mono">(08) Dates</p>
+    <h2 class="h2" id="datesH" data-split>Mark your calendar.</h2>
+  </div>
+  <div class="wrap grid dates-body">
+    <div class="count" data-reveal>
+      <p class="mono" id="cdLabel2">Applications open in</p>
+      <div class="odo" id="odo" aria-hidden="true"></div>
+      <p class="count-note">You’ll apply through an online form. A paper form and phone support are there if you don’t have internet or need help. Two online information sessions run in late February.</p>
+      <a class="btn btn-ink" data-apply href="mailto:pr@letstalkteck.org"><span class="roll"><span data-t="Remind me on 11 Feb">Remind me on 11 Feb</span></span></a>
+    </div>
+    <ol class="milestones" id="milestones"></ol>
+  </div>
+
+  <div class="wrap grid judging">
+    <div class="judge-head">
+      <h3 class="h3" data-reveal>How you win</h3>
+      <p data-reveal>Judges from partner organisations score every pitch. And there are awards for spirit, not only for winners.</p>
+    </div>
+    <ol class="bars" id="bars"></ol>
+    <ul class="awards mono" data-reveal>
+      <li>Best teamwork</li><li>Best first-time builder</li><li>Best pitch</li><li>Most inclusive design</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 09 PARTNERS ============ -->
+<section class="sec partners" id="partners" data-theme="dark" aria-labelledby="partnersH">
+  <div class="wrap grid sec-head">
+    <p class="idx mono">(09) Partners</p>
+    <h2 class="h2" id="partnersH" data-split>Back 100 future builders.</h2>
+    <p class="sec-lead" data-reveal>Meet some of the most motivated young people in Cameroon, and show visible support for women in tech.</p>
+  </div>
+  <div class="wrap">
+    <ol class="tiers" id="tiers"></ol>
+    <div class="partner-cta" data-reveal>
+      <a class="btn btn-gold" href="mailto:pr@letstalkteck.org?subject=Partnering%20with%20SheBuilds%202027"><span class="roll"><span data-t="Partner with us">Partner with us</span></span></a>
+      <a class="btn btn-line" href="mailto:pr@letstalkteck.org?subject=SheBuilds%202027%20concept%20note"><span class="roll"><span data-t="Ask for the concept note">Ask for the concept note</span></span></a>
+      <p class="mono">Every partner gets an impact report after the event.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 FAQ ============ -->
+<section class="sec faq" id="faq" data-theme="light" aria-labelledby="faqH">
+  <div class="wrap grid">
+    <div class="faq-head">
+      <p class="idx mono">(10) FAQ</p>
+      <h2 class="h2" id="faqH" data-split>Questions, answered.</h2>
+      <p data-reveal>Ask us anything at <a href="mailto:pr@letstalkteck.org">pr@letstalkteck.org</a>.</p>
+    </div>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" data-theme="dark">
+  <div class="wrap grid foot-top">
+    <div class="org">
+      <p class="mono idx">Made by</p>
+      <h2 class="h3">Let’s Talk Tech</h2>
+      <p>A youth tech training initiative in Bamenda. Hands-on training in design, web, video, data, cybersecurity and AI, with certificates co-signed by the Ministry of Employment and Vocational Training (MINEFOP). Its 2026 cohort drew over 400 applications.</p>
+      <p class="motto">“Empowering the Next Generation of Tech Leaders.”</p>
+    </div>
+    <ul class="contact mono">
+      <li><span>Email</span><a href="mailto:pr@letstalkteck.org">pr@letstalkteck.org</a></li>
+      <li><span>Phone</span><a href="tel:+237673664464">+237 673 664 464</a></li>
+      <li><span></span><a href="tel:+237658578282">+237 658 578 282</a></li>
+      <li><span>Web</span><a href="https://letstalkteck.org/">letstalkteck.org</a></li>
+      <li><span>Where</span>Bamenda, North West Region, Cameroon</li>
+    </ul>
+  </div>
+  <div class="status wrap mono">
+    <span><i class="sq"></i>Next: <b id="nextUp">Applications open, 11 Feb 2027</b></span>
+    <span>SheBuilds Cameroon 2027 · A Let’s Talk Tech event</span>
+    <span>Bamenda <b id="clock2">--:--</b> WAT</span>
+  </div>
+  <p class="foot-word" aria-hidden="true">SheBuilds</p>
+</footer>
+
+<script type="module" src="assets/js/site.min.js"></script>
+</body>
+</html>

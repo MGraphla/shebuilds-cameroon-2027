@@ -6,12 +6,13 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshPhysicalMaterial, MeshBasicMaterial,
   SphereGeometry, CylinderGeometry, CapsuleGeometry, TorusGeometry, PlaneGeometry, LatheGeometry,
   Vector2, Vector3, Quaternion, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping, PMREMGenerator,
-  DirectionalLight, HemisphereLight, PointLight, Color, AdditiveBlending, CircleGeometry, SplineCurve,
+  DirectionalLight, HemisphereLight, Color, CircleGeometry, SplineCurve,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const GOLD = '#ffc21a', EMBER = '#ff6a13', RED = '#e0262b', CREAM = '#fff3df', VELVET = '#141116', GREEN = '#1f6b47';
+// one accent (gold) plus the toghu's own red and cream, on black velvet
+const GOLD = '#ffc21a', RED = '#d8261c', CREAM = '#efede7', VELVET = '#121210';
 
 function canvasTex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -49,9 +50,9 @@ function toghuTexture() {
     // neckline (top of the texture wraps around the neck)
     teeth(x, 0, 40, 0, w, 32, GOLD, true);
     stitchLine(x, 58, 0, w, CREAM);
-    zigzag(x, 74, 118, 0, w, 64, EMBER, 12);
-    zigzag(x, 82, 110, 0, w, 64, RED, 5);
-    diamonds(x, 148, 14, 0, w, 48, [GOLD, CREAM, EMBER, GOLD]);
+    zigzag(x, 74, 118, 0, w, 64, RED, 12);
+    zigzag(x, 82, 110, 0, w, 64, GOLD, 4);
+    diamonds(x, 148, 14, 0, w, 48, [GOLD, CREAM, RED, GOLD]);
     teeth(x, 196, 26, 0, w, 32, GOLD, false);
     dots(x, 214, 5, 0, w, 32, CREAM);
     // front panel down the middle (u = 0.5 faces the camera)
@@ -59,7 +60,7 @@ function toghuTexture() {
     x.save(); x.beginPath(); x.rect(cx - pw / 2, 214, pw, 640); x.clip();
     x.fillStyle = '#1b161b'; x.fillRect(cx - pw / 2, 214, pw, 640);
     for (let y = 250; y < 860; y += 86) {
-      x.fillStyle = [GOLD, EMBER, RED, CREAM][(y / 86 | 0) % 4];
+      x.fillStyle = [GOLD, RED, CREAM, RED][(y / 86 | 0) % 4];
       x.beginPath(); x.moveTo(cx, y - 34); x.lineTo(cx + 40, y); x.lineTo(cx, y + 34); x.lineTo(cx - 40, y); x.fill();
       x.fillStyle = VELVET; x.beginPath(); x.moveTo(cx, y - 16); x.lineTo(cx + 18, y); x.lineTo(cx, y + 16); x.lineTo(cx - 18, y); x.fill();
       x.fillStyle = GOLD; x.beginPath(); x.arc(cx, y, 5, 0, 7); x.fill();
@@ -81,7 +82,7 @@ function toghuTexture() {
     // hem
     dots(x, 876, 5, 0, w, 32, CREAM);
     teeth(x, 892, 28, 0, w, 32, GOLD, true);
-    zigzag(x, 930, 972, 0, w, 60, EMBER, 11);
+    zigzag(x, 930, 972, 0, w, 60, RED, 11);
     stitchLine(x, 992, 0, w, CREAM);
     teeth(x, h, 26, 0, w, 32, RED, false);
   });
@@ -91,17 +92,10 @@ function capTexture() {
     velvet(x, w, h);
     stitchLine(x, 18, 0, w, CREAM);
     teeth(x, 30, 30, 0, w, 32, GOLD, true);
-    zigzag(x, 92, 150, 0, w, 64, EMBER, 12);
-    zigzag(x, 100, 142, 0, w, 64, RED, 5);
-    diamonds(x, 190, 16, 0, w, 52, [GOLD, CREAM, GOLD, EMBER]);
+    zigzag(x, 92, 150, 0, w, 64, RED, 12);
+    zigzag(x, 100, 142, 0, w, 64, GOLD, 4);
+    diamonds(x, 190, 16, 0, w, 52, [GOLD, CREAM, GOLD, RED]);
     teeth(x, h - 2, 24, 0, w, 32, GOLD, false);
-  });
-}
-function glowTexture(c1, c2) {
-  return canvasTex(256, 256, (x, w, h) => {
-    const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    g.addColorStop(0, c1); g.addColorStop(.35, c2); g.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
 }
 
@@ -113,11 +107,11 @@ function glyphAtlas() {
     x.textAlign = 'center'; x.textBaseline = 'middle';
     [...CHARS].forEach((ch, i) => {
       const cx = (i % AC) * CW, cy = Math.floor(i / AC) * CH;
-      x.fillStyle = '#211d23'; x.fillRect(cx + 3, cy + 3, CW - 6, CH / 2 - 3);
-      x.fillStyle = '#29242b'; x.fillRect(cx + 3, cy + CH / 2, CW - 6, CH / 2 - 3);
-      x.fillStyle = GOLD; x.font = '800 142px Unbounded, "Arial Black", sans-serif';
-      x.fillText(ch, cx + CW / 2, cy + CH / 2 + 8);
-      x.fillStyle = '#07060a'; x.fillRect(cx, cy + CH / 2 - 2, CW, 4);
+      x.fillStyle = '#1b1b19'; x.fillRect(cx + 3, cy + 3, CW - 6, CH / 2 - 3);
+      x.fillStyle = '#222220'; x.fillRect(cx + 3, cy + CH / 2, CW - 6, CH / 2 - 3);
+      x.fillStyle = GOLD; x.font = '800 146px Archivo, "Arial Black", sans-serif';
+      x.fillText(ch, cx + CW / 2, cy + CH / 2 + 10);
+      x.fillStyle = '#0a0a09'; x.fillRect(cx, cy + CH / 2 - 2, CW, 4);
     });
   });
 }
@@ -130,33 +124,33 @@ function glyphUV(ch, half) {
 function setUV(mesh, ch, half) { const a = mesh.geometry.attributes.uv; a.array.set(glyphUV(ch, half)); a.needsUpdate = true; }
 
 /* ---------- build ---------- */
-export async function mount({ canvas, box, reduced, open, onBubble, entrance = true }) {
+export async function mount({ canvas, box, reduced, open, entrance = true }) {
   let R;
   try { R = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { return null; }
   if (!R.getContext()) return null;
-  try { if (document.fonts) await document.fonts.load('800 100px Unbounded'); } catch (e) { /* the sign falls back to Arial Black */ }
+  try { if (document.fonts) await document.fonts.load('800 100px Archivo'); } catch (e) { /* the sign falls back to Arial Black */ }
 
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
-  R.outputColorSpace = SRGBColorSpace; R.toneMapping = ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  R.outputColorSpace = SRGBColorSpace; R.toneMapping = ACESFilmicToneMapping; R.toneMappingExposure = 1;
   R.setClearColor(0x000000, 0);
   const S = new Scene();
   const pm = new PMREMGenerator(R);
   S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  S.environmentIntensity = .55;
+  S.environmentIntensity = .5;
   const C = new PerspectiveCamera(27, 1, .1, 100);
 
-  // sunset lighting: warm rims from behind, soft fill on the face
-  S.add(new HemisphereLight(0xffd9a8, 0x2a0d18, .7));
-  const key = new DirectionalLight(0xfff0dd, 1.5); key.position.set(-3, 4, 7); S.add(key);
-  const rim = new DirectionalLight(0xff7a1a, 3.4); rim.position.set(5, 3, -5); S.add(rim);
-  const rim2 = new DirectionalLight(0xffc21a, 2.2); rim2.position.set(-6, 2, -4); S.add(rim2);
-  const under = new PointLight(0xff6a13, 14, 14, 2); under.position.set(0, -3.2, 3); S.add(under);
+  // quiet studio light: a soft key, a cool fill and a thin warm rim
+  S.add(new HemisphereLight(0xffffff, 0x1a1a18, .8));
+  const key = new DirectionalLight(0xffffff, 1.9); key.position.set(-3.5, 4.5, 6); S.add(key);
+  const fill = new DirectionalLight(0xe8eef5, .5); fill.position.set(5, 1, 4); S.add(fill);
+  const rim = new DirectionalLight(0xfff1d6, 2.4); rim.position.set(4, 3.5, -5); S.add(rim);
+  const rim2 = new DirectionalLight(0xffc21a, .9); rim2.position.set(-6, 2, -4); S.add(rim2);
 
-  const shell = new MeshPhysicalMaterial({ color: 0xfff1dc, roughness: .28, clearcoat: 1, clearcoatRoughness: .12 });
+  const shell = new MeshPhysicalMaterial({ color: 0xf1eee8, roughness: .42, clearcoat: .35, clearcoatRoughness: .35 });
   const glass = new MeshPhysicalMaterial({ color: 0x08070a, roughness: .34, metalness: 0, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: .16 });
-  const gold = new MeshPhysicalMaterial({ color: 0xffb81a, roughness: .3, metalness: .85, clearcoat: .6 });
-  const ember = new MeshPhysicalMaterial({ color: 0xff6a13, roughness: .32, clearcoat: 1, clearcoatRoughness: .2 });
+  const gold = new MeshPhysicalMaterial({ color: 0xffbf1a, roughness: .38, metalness: .7 });
+  const graphite = new MeshPhysicalMaterial({ color: 0x1c1c1a, roughness: .5, metalness: .15, clearcoat: .3, clearcoatRoughness: .4 });
   const velvetMat = (map) => new MeshPhysicalMaterial({ color: 0xffffff, map, roughness: .9, sheen: 1, sheenRoughness: .45, sheenColor: new Color(0x6e5a66) });
   const led = new MeshBasicMaterial({ color: new Color(GOLD), toneMapped: false });
   const ledRed = new MeshBasicMaterial({ color: new Color('#ff3b4a'), toneMapped: false });
@@ -171,7 +165,7 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
   ]).getPoints(40);
   const body = new Mesh(new LatheGeometry(prof, 96), velvetMat(toghuTexture()));
   body.rotation.y = Math.PI; rig.add(body);
-  const neck = new Mesh(new CylinderGeometry(.4, .46, .42, 32), gold); neck.position.y = .78; rig.add(neck);
+  const neck = new Mesh(new CylinderGeometry(.4, .46, .42, 32), graphite); neck.position.y = .78; rig.add(neck);
 
   // head
   const head = new Group(); head.position.y = 1.78; rig.add(head);
@@ -190,11 +184,11 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
     return g;
   });
   const mouth = new Mesh(new TorusGeometry(.2, .04, 10, 28, Math.PI), led); mouth.rotation.z = Math.PI; mouth.position.y = -.25; face.add(mouth);
-  const cheekMat = new MeshBasicMaterial({ color: new Color(EMBER), transparent: true, opacity: .55, toneMapped: false });
+  const cheekMat = new MeshBasicMaterial({ color: new Color(RED), transparent: true, opacity: .4, toneMapped: false });
   [-1, 1].forEach(s => { const c = new Mesh(new CircleGeometry(.11, 24), cheekMat); c.position.set(s * .74, -.2, -.01); face.add(c); });
   [-1, 1].forEach(s => {
-    const ear = new Mesh(new CylinderGeometry(.34, .34, .32, 40), ember); ear.rotation.z = Math.PI / 2; ear.position.x = s * 1.34; head.add(ear);
-    const ring = new Mesh(new TorusGeometry(.34, .05, 12, 40), gold); ring.rotation.y = Math.PI / 2; ring.position.x = s * 1.5; head.add(ring);
+    const ear = new Mesh(new CylinderGeometry(.34, .34, .32, 40), graphite); ear.rotation.z = Math.PI / 2; ear.position.x = s * 1.34; head.add(ear);
+    const ring = new Mesh(new TorusGeometry(.3, .035, 12, 40), gold); ring.rotation.y = Math.PI / 2; ring.position.x = s * 1.5; head.add(ring);
   });
 
   // the embroidered cap, worn at an angle, with the tassel as antenna
@@ -205,16 +199,14 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
   const capRim = new Mesh(new TorusGeometry(1.03, .05, 10, 64), gold); capRim.rotation.x = Math.PI / 2; capRim.position.y = -.32; cap.add(capRim);
   const tassel = new Group(); tassel.position.y = .62; cap.add(tassel);
   const rod = new Mesh(new CylinderGeometry(.035, .035, .62, 12), gold); rod.position.y = .3; tassel.add(rod);
-  const bead = new Mesh(new SphereGeometry(.15, 24, 16), new MeshBasicMaterial({ color: new Color(EMBER), toneMapped: false })); bead.position.y = .68; tassel.add(bead);
-  const beadGlow = new Mesh(new PlaneGeometry(1.1, 1.1), new MeshBasicMaterial({ map: glowTexture('rgba(255,180,60,.95)', 'rgba(255,106,19,.35)'), transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false }));
-  beadGlow.position.y = .68; tassel.add(beadGlow);
+  const bead = new Mesh(new SphereGeometry(.15, 24, 16), gold); bead.position.y = .68; tassel.add(bead);
 
   // the split-flap sign
   const sign = new Group(); rig.add(sign);
   const COLS = 10, cw = .33, chh = .74, gap = .028;
   const boardW = COLS * cw + (COLS - 1) * gap + .3;
   const back = new Mesh(new RoundedBoxGeometry(boardW, chh + .3, .16, 4, .08), glass); sign.add(back);
-  const signFrame = new Mesh(new RoundedBoxGeometry(boardW + .18, chh + .48, .24, 4, .11), gold); signFrame.position.z = -.06; sign.add(signFrame);
+  const signFrame = new Mesh(new RoundedBoxGeometry(boardW + .14, chh + .44, .24, 4, .1), graphite); signFrame.position.z = -.06; sign.add(signFrame);
   const atlas = glyphAtlas();
   const cells = [];
   for (let i = 0; i < COLS; i++) {
@@ -238,10 +230,6 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
     return { a, cuff, shoulder: new Vector3(s * 1.08, .25, .05) };
   });
 
-  // hover jet under her
-  const ring = new Mesh(new TorusGeometry(.75, .07, 12, 48), new MeshBasicMaterial({ color: new Color(EMBER), toneMapped: false })); ring.rotation.x = Math.PI / 2; ring.position.y = -2.18; rig.add(ring);
-  const jet = new Mesh(new PlaneGeometry(3.4, 1.6), new MeshBasicMaterial({ map: glowTexture('rgba(255,210,120,.9)', 'rgba(255,106,19,.35)'), transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false }));
-  jet.position.set(0, -2.45, .3); bot.add(jet);
 
   /* ---------- messages on the sign ---------- */
   const MSG = open
@@ -283,9 +271,9 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     R.setSize(w, h, false); C.aspect = w / h;
     // keep the whole robot and sign in frame on narrow and wide boxes
-    const fitH = 7.7, fitW = 5.4;
+    const fitH = 6.9, fitW = 5.3;
     const dist = Math.max(fitH / 2 / Math.tan(C.fov * Math.PI / 360), fitW / 2 / Math.tan(C.fov * Math.PI / 360) / C.aspect);
-    C.position.set(0, .2, dist); C.lookAt(0, .62, 0); C.updateProjectionMatrix();
+    C.position.set(0, .7, dist); C.lookAt(0, 1.02, 0); C.updateProjectionMatrix();
     render();
   }
   new ResizeObserver(size).observe(box);
@@ -326,9 +314,6 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
     face.position.x = look.x * .16; face.position.y = -look.y * .08;
     tassel.rotation.z = Math.sin(t * 2.2) * .12 + (waving ? Math.sin(wt * 12) * .2 : 0);
     tassel.rotation.x = Math.sin(t * 1.7) * .08;
-    const pulse = .85 + Math.sin(t * 3.2) * .15;
-    bead.scale.setScalar(pulse); beadGlow.scale.setScalar(.9 + pulse * .3); beadGlow.quaternion.copy(C.quaternion);
-    ring.scale.setScalar(.95 + Math.sin(t * 5) * .05); jet.material.opacity = .75 + Math.sin(t * 6) * .2;
 
     // eyes: blink, happy while waving
     const showHappy = waving;
@@ -352,13 +337,7 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
     stepFlaps(dt);
   }
 
-  function render() {
-    R.render(S, C);
-    if (onBubble) {
-      tmp.set(1.1, 2.7, .4); head.localToWorld(tmp.set(1.05, .95, .4)); tmp.project(C);
-      onBubble(Math.round((tmp.x * .5 + .5) * box.clientWidth), Math.round((-tmp.y * .5 + .5) * box.clientHeight) - 40);
-    }
-  }
+  function render() { R.render(S, C); }
 
   let running = true, visible = true, raf = 0;
   function frame(n) {
@@ -386,6 +365,8 @@ export async function mount({ canvas, box, reduced, open, onBubble, entrance = t
       setTimeout(() => { heartsOn = false; }, 1700);
       if (reduced) { update(0); render(); }
     },
+    // flip the sign to a message of her own, then go back to the usual ones
+    say(text) { show(text); msgAt = 5; if (reduced) { update(0); render(); } },
     spin(dx) { dragging = true; spinV = dx * .012; spinY += spinV; },
     release() { dragging = false; },
   };

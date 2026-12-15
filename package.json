@@ -3,12 +3,13 @@
   "private": true,
   "description": "Website for SheBuilds Cameroon 2027. The built files in assets/js are committed, so hosting needs no build step.",
   "scripts": {
-    "build": "esbuild src/hero.js src/sabi.js --bundle --minify --format=esm --target=es2020 --outdir=assets/js --entry-names=[name].min --legal-comments=none",
+    "build": "esbuild src/site.js src/sabi.js --bundle --minify --format=esm --target=es2020 --outdir=assets/js --entry-names=[name].min --legal-comments=none",
     "watch": "npm run build -- --watch"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
     "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
     "three": "^0.187.0"
   }
 }

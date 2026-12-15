@@ -2,52 +2,74 @@
 
 Website for SheBuilds Cameroon 2027, a girls in STEM hackathon organised by Let's Talk Tech in Bamenda, Cameroon, on 23 to 25 April 2027.
 
-## Two pages for now
+## Pages
 
 - `index.html` is the current live site. It's one file with no build step.
-- `hero.html` is the new hero, built as a prototype. Once it's approved, the rest of the site moves to this style.
+- `preview.html` is the redesigned site. Once it's approved, it replaces `index.html`.
+- `hero.html` was the first hero prototype. It now sends visitors to `preview.html`.
 
-## The new hero (`hero.html`)
+## The redesign (`preview.html`)
 
-The look is "Grassfields Futurism": the colours and patterns of the toghu, the Bamenda Highlands at dusk, and a friendly 3D robot.
+The aim is a calm, editorial page that breathes: one idea per screen, lots of space, and motion only where it means something.
 
-- **Wordmark.** SHEBUILDS 2027 in huge extruded letters. Each letter tilts with the mouse and drifts away as you scroll.
-- **Toghu sun.** A toghu-embroidery sun, drawn in SVG. Its rings turn slowly and the zigzags "stitch" themselves in.
-- **Hills.** Five layers of Highland ridges with mist, town lights and fireflies, all moving with the mouse (parallax).
-- **Sabi.** A 3D robot in three.js. She wears a toghu top and an embroidered cap, and holds a split-flap sign that cycles messages ("APPLY FROM / 11 FEB '27", "NO CODE? / NO WAHALA!"). She watches the cursor and blinks. Click or tap her for a line in Pidgin, French or English, plus confetti. Drag sideways to spin her. She can also be reached with the keyboard.
-- **Photo cards.** Pictures from Let's Talk Tech trainings, floating at different depths.
-- **Bannerman's turaco.** A small bird that sometimes flies across the hero. It lives only in the Bamenda Highlands. Click it.
-- **Departure-board countdown.** Counts down to applications opening (11 Feb 2027), then to applications closing (19 March 2027), then to the event.
-- **Below the hero.** A ribbon in English, Pidgin and French, and a row of real trainee portraits.
+- **Two surfaces, one accent.** Ink (`#0f0f0d`) and paper (`#efede7`) sections alternate. Toghu gold (`#ffc21a`) is the only accent, so it always points at something: the apply button, the live countdown, the "Builds" in the wordmark.
+- **Two typefaces.** Archivo, a variable font with a width axis, for everything big. Fragment Mono for small labels, times and numbers. Big words sit next to tiny labels.
+- **Hairline grid.** Thin rules, square buttons, no shadows, glows or tilted cards.
+- **Motion.**
+  - Smooth scrolling (Lenis).
+  - Headings rise in line by line. Photos open like a blind.
+  - Numbers count up, and labels "scramble" in.
+  - LEARN, BUILD and PITCH widen from narrow to wide as you scroll past.
+  - The photo slider can be dragged, swiped, or moved with the arrow keys.
+- **Sabi.** A 3D robot (three.js) in a toghu top and an embroidered cap. She holds a split-flap sign. Tap or click her and she waves, flips the sign and says a line in Pidgin or French, with an English translation under it.
+- **Live details.** A Bamenda clock in the nav and footer. An odometer countdown to the next date: applications open, applications close, then the weekend.
+
+### Sections
+
+1. Hero: wordmark, Sabi, key facts and the countdown.
+2. What it is, with the headline numbers.
+3. How it works: LEARN, BUILD, PITCH.
+4. Why: about 1 in 6 university STEM students in Cameroon is a woman (National Institute of Statistics, 2023).
+5. The five challenge tracks.
+6. Photos of Let's Talk Tech trainees.
+7. The weekend programme.
+8. Who can apply, and how the event stays safe and accessible.
+9. Key dates and judging.
+10. Partner tiers.
+11. FAQ.
+12. Footer with contacts.
 
 ### Apply button and dates
 
-The dates live at the top of `src/hero.js`:
+The dates live at the top of `src/site.js`:
 
-- `OPENS`, `CLOSES` and `STARTS` are the key dates.
-- `APPLY_URL` is the application form link. **Fill this in before 11 Feb 2027.**
+- `OPENS`, `CLOSES`, `STARTS` and `ENDS` are the key dates.
+- `APPLY_URL` is the application form link. **Fill this in before 11 Feb 2027**, then run `npm run build`.
 
-Until applications open, the apply buttons say "Remind me" and open an email to pr@letstalkteck.org. To preview the open state early, add `?open` to the address (`hero.html?open`).
+Until applications open, the apply buttons say "Remind me" and open an email to pr@letstalkteck.org. While applications are open they say "Apply now". To preview the open state early, add `?open` to the address (`preview.html?open`).
+
+Sabi's lines are in `LINES` in `src/site.js`. Please have a Pidgin and a French speaker on the team check them.
 
 ### Speed and access
 
-- All text is real text, not part of the 3D.
-- The robot's 3D code (about 145 KB gzipped) loads after the page. On Save-Data or 2G, and if WebGL fails, a still picture of Sabi (`assets/img/sabi.webp`) shows instead.
-- With "reduce motion" turned on, nothing moves and Sabi stands still.
-- Animation pauses when the hero is off screen or the tab is hidden.
-- Fonts are self-hosted: Unbounded and Bricolage Grotesque, both under the SIL Open Font License (licences in `assets/fonts/`).
-- Photos are WebP, with camera data (EXIF) removed.
+- All text is real HTML text. Nothing important is inside the 3D.
+- The page script is about 15 KB gzipped. Sabi's 3D code (about 145 KB gzipped) loads after the page.
+- On Save-Data or 2G, or if WebGL fails, a still picture of Sabi (`assets/img/sabi.webp`) shows instead.
+- With "reduce motion" turned on, nothing slides or stretches and all content shows at once.
+- The menu, FAQ, slider and Sabi all work with a keyboard.
+- Fonts are self-hosted: Archivo and Fragment Mono, both under the SIL Open Font License (licences in `assets/fonts/`).
+- Photos are WebP, at most 1280 px wide, with camera data (EXIF) removed.
 
 ## Files
 
 ```
-hero.html               the new hero page
-assets/css/hero.css     its styles
+preview.html            the redesigned page
+assets/css/site.css     its styles
 assets/js/*.min.js      built JavaScript (committed, so hosting needs no build)
-assets/img/ltt/         photos from Let's Talk Tech trainings
+assets/img/photos/      photos from Let's Talk Tech trainings in Bamenda
 assets/img/sabi.webp    still picture of Sabi
 assets/fonts/           self-hosted fonts and their licences
-src/hero.js             page logic: scene, parallax, countdown, Sabi's lines
+src/site.js             page logic: content, scrolling, reveals, slider, countdown, Sabi's lines
 src/sabi.js             Sabi the robot (three.js)
 tools/render-sabi.html  helper to re-render Sabi's still picture
 ```
@@ -60,7 +82,7 @@ The page itself needs no build: serve the folder with any static host (GitHub Pa
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/hero.html.
+Then open http://localhost:8000/preview.html.
 
 After changing anything in `src/`, rebuild the JavaScript:
 
