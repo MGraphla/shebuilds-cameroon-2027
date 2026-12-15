@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SheBuilds Cameroon 2027 · Hero prototype</title>
+<meta name="description" content="SheBuilds Cameroon 2027: a girls in STEM hackathon in Bamenda, 23 to 25 April 2027, for young women aged 20 to 24 and young people with disabilities. No tech experience needed. At no cost to participants. By Let's Talk Tech.">
+<meta name="theme-color" content="#07060c">
+<link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/hero.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#after">Skip to content</a>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="SheBuilds Cameroon 2027, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 38 20 20 38 2 20Z" fill="#ffc21a"/><path d="M20 9 31 20 20 31 9 20Z" fill="#0b0a0d"/><path d="M20 14 26 20 20 26 14 20Z" fill="#ff6a13"/></svg>
+      <span>SHE<b>BUILDS</b></span><small>’27</small>
+    </a>
+    <div class="links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#tracks">Tracks</a>
+      <a href="index.html#programme">Programme</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#partner">Partners</a>
+    </div>
+    <a class="btn btn-sm" data-apply href="index.html#dates"><span data-apply-label>Apply</span></a>
+  </nav>
+
+  <!-- the scene: everything in here is decoration -->
+  <div class="scene" aria-hidden="true">
+    <div class="layer sky" data-depth="0.02"><svg class="stars" id="stars"></svg></div>
+    <div class="layer sun-wrap" data-depth="0.06" data-sink="0.5">
+      <div class="corona"></div>
+      <svg class="sun" id="sun" viewBox="-500 -500 1000 1000"></svg>
+    </div>
+    <svg class="layer ridges back" id="ridgesBack" preserveAspectRatio="none"></svg>
+    <div class="mist m1"></div>
+    <div class="cards back">
+      <figure class="card" data-depth="0.35" style="--x:3%;--y:10%;--w:clamp(96px,10vw,150px);--r:-5deg;--ar:1/1;--t:7.5s"><div class="card-in" data-cap="Bamenda · 2026"><img src="assets/img/ltt/portrait-red.webp" alt="" loading="eager" decoding="async" style="object-position:50% 20%"></div></figure>
+      <figure class="card" data-depth="0.4" style="--x:84%;--y:9%;--w:clamp(110px,12vw,180px);--r:6deg;--ar:5/4;--t:8.5s"><div class="card-in" data-cap="On set"><img src="assets/img/ltt/videography.webp" alt="" decoding="async" style="object-position:50% 50%"></div></figure>
+    </div>
+  </div>
+
+  <h1 class="word" id="word" aria-label="SheBuilds 2027">
+    <span class="word-in"><span class="w-she" aria-hidden="true"><i>S</i><i>H</i><i>E</i></span><span class="w-builds" aria-hidden="true"><i>B</i><i>U</i><i>I</i><i>L</i><i>D</i><i>S</i></span><em class="year" aria-hidden="true">2027</em></span>
+  </h1>
+
+  <div class="scene front" aria-hidden="true">
+    <svg class="layer ridges front" id="ridgesFront" preserveAspectRatio="none"></svg>
+    <div class="mist m2"></div>
+    <div class="fireflies" id="flies"></div>
+  </div>
+
+  <div class="sabi" id="sabi">
+    <img class="sabi-still" src="assets/img/sabi.webp" alt="" width="700" height="800" decoding="async">
+    <canvas id="sabiCanvas" aria-hidden="true"></canvas>
+    <button class="sabi-hit" id="sabiHit" type="button">Say hi to Sabi, the SheBuilds robot</button>
+    <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="cards front-cards" aria-hidden="true">
+    <figure class="card" data-depth="1" style="--x:12%;--y:40%;--w:clamp(150px,15.5vw,236px);--r:-7deg;--ar:4/3;--t:9s"><div class="card-in" data-cap="Coding together"><img src="assets/img/ltt/coding-together.webp" alt="" decoding="async" style="object-position:40% 50%"></div></figure>
+    <figure class="card" data-depth="0.9" style="--x:74%;--y:36%;--w:clamp(120px,12.5vw,190px);--r:7deg;--ar:4/5;--t:10s"><div class="card-in" data-cap="Creator class"><img src="assets/img/ltt/content-creator.webp" alt="" decoding="async" style="object-position:70% 40%"></div></figure>
+    <figure class="card c-opt" data-depth="1.15" style="--x:86.5%;--y:52%;--w:clamp(110px,10.5vw,160px);--r:-4deg;--ar:4/3;--t:8s"><div class="card-in" data-cap="Build day"><img src="assets/img/ltt/three-at-laptop.webp" alt="" decoding="async" style="object-position:50% 35%"></div></figure>
+    <figure class="card c-opt" data-depth="1.2" style="--x:2%;--y:44%;--w:clamp(90px,8.5vw,130px);--r:5deg;--ar:1/1;--t:9.5s"><div class="card-in" data-cap="We did it!"><img src="assets/img/ltt/celebrating.webp" alt="" decoding="async" style="object-position:60% 40%"></div></figure>
+  </div>
+
+  <div class="turaco" id="turaco" hidden>
+    <button type="button" aria-label="What bird is this?">
+      <svg viewBox="-60 -40 120 80" aria-hidden="true">
+        <path class="tail" d="M-18 4 L-58 10 L-56 2 L-20 -2Z"/>
+        <g class="wing w2"><path d="M-6 -2 L10 -34 L22 -30 L12 0Z"/><path class="red" d="M10 -34 L22 -30 L18 -20 L9 -24Z"/></g>
+        <ellipse class="body" cx="2" cy="2" rx="22" ry="9"/>
+        <path class="crest" d="M18 -6 L26 -20 L28 -8 L33 -16 L32 -4Z"/>
+        <circle class="head" cx="27" cy="-2" r="7"/>
+        <path class="beak" d="M33 -3 L41 0 L33 2Z"/>
+        <circle cx="29" cy="-4" r="1.6" fill="#fff3df"/>
+        <g class="wing w1"><path d="M-8 0 L6 -30 L20 -27 L10 2Z"/><path class="red" d="M6 -30 L20 -27 L16 -17 L5 -20Z"/></g>
+      </svg>
+    </button>
+  </div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <div class="hero-copy">
+    <p class="kicker"><span class="dot"></span>Let’s Talk Tech presents<span class="where">&nbsp;· Bamenda, Cameroon</span></p>
+    <p class="punch"><b>100 young women.</b> <b>3 days.</b> <b class="hl">Zero tech experience needed.</b></p>
+    <p class="sub">A girls in STEM hackathon for young women aged 20 to 24 and young people with disabilities. 23–25 April 2027. At no cost to participants.</p>
+    <div class="ctas">
+      <a class="btn" data-apply href="index.html#dates"><span data-apply-label>Apply</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="index.html#partner">Partner with us</a>
+    </div>
+  </div>
+
+  <aside class="board" aria-label="Countdown">
+    <p class="board-top"><span>Departure board</span><span>Bamenda</span></p>
+    <p class="board-label" id="cdLabel">Applications open in</p>
+    <div class="flips" id="flips" role="timer" aria-live="off"></div>
+    <p class="board-foot" id="cdFoot">Opens on Youth Day, 11 Feb 2027</p>
+  </aside>
+
+</header>
+
+<main id="after">
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
+
+  <section class="faces">
+    <div class="faces-head">
+      <h2>Real builders.<br><span>Real Bamenda.</span></h2>
+      <p>These are Let’s Talk Tech trainees from past cohorts. Next April, 100 more young people get their turn. One of them could be you.</p>
+    </div>
+    <div class="faces-row" id="faces"></div>
+    <p class="faces-note">Photos: Let’s Talk Tech trainings in Bamenda, 2025 to 2026.</p>
+  </section>
+
+  <section class="soon">
+    <p>This page is the new hero, built as a prototype. The rest of the site moves to this style next.</p>
+    <a class="btn ghost" href="index.html">See the current full site</a>
+  </section>
+</main>
+
+<script type="module" src="assets/js/hero.min.js"></script>
+</body>
+</html>

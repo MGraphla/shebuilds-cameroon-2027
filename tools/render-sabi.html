@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Dev helper: renders one still frame of Sabi (used to make assets/img/sabi.webp).
+     Serve the repo root, open tools/render-sabi.html (add ?open for the open-state sign),
+     and screenshot the 700x800 box with a transparent background. --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/css/hero.css">
+<style>html,body{margin:0;background:transparent!important}#box{position:relative;width:700px;height:800px}canvas{width:100%;height:100%}</style></head>
+<body><div id="box"><canvas id="c"></canvas></div>
+<script type="module">
+import { mount } from '../assets/js/sabi.min.js';
+const p=new URLSearchParams(location.search);
+const api = await mount({ canvas: document.getElementById('c'), box: document.getElementById('box'), reduced: true, open: p.has('open') });
+api.look(+(p.get('x')||0), +(p.get('y')||0));
+if (p.has('wave')) api.wave();
+window.done = true;
+</script></body></html>
